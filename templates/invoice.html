@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { color: #111827; font-family: Arial, sans-serif; font-size: 11px; }
+    h1 { font-size: 24px; letter-spacing: .08em; margin: 0; text-align: right; }
+    h2 { border-bottom: 1px solid #d1d5db; font-size: 13px; margin: 18px 0 8px; padding-bottom: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d1d5db; padding: 7px; vertical-align: top; }
+    th { background: #f3f4f6; font-weight: 700; }
+    .top { display: table; margin-bottom: 18px; width: 100%; }
+    .left, .right { display: table-cell; vertical-align: top; width: 50%; }
+    .right { text-align: right; }
+    .muted { color: #6b7280; }
+    .no-border td { border: 0; padding: 2px 0; }
+    .amount { text-align: right; white-space: nowrap; }
+    .totals { margin-left: auto; margin-top: 18px; width: 45%; }
+    .grand-total td { background: #111827; color: #fff; font-size: 13px; font-weight: 700; }
+    .notes { background: #f9fafb; border: 1px solid #e5e7eb; margin-top: 18px; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="left">
+      <strong>{{or data.company.name data.company_name}}</strong><br>
+      {{#if data.company.address}}{{data.company.address}}<br>{{/if}}
+      {{#if data.company.gstin}}GSTIN: {{data.company.gstin}}<br>{{/if}}
+      {{#if data.company.email}}Email: {{data.company.email}}<br>{{/if}}
+      {{#if data.company.phone}}Phone: {{data.company.phone}}{{/if}}
+    </div>
+    <div class="right">
+      <h1>INVOICE</h1>
+      <table class="no-border">
+        <tr><td class="muted">Invoice No:</td><td>{{or data.invoice_no "-"}}</td></tr>
+        <tr><td class="muted">Date:</td><td>{{or data.date "-"}}</td></tr>
+        {{#if data.due_date}}<tr><td class="muted">Due Date:</td><td>{{data.due_date}}</td></tr>{{/if}}
+      </table>
+    </div>
+  </div>
+
+  <h2>Bill To</h2>
+  <strong>{{or data.party.name data.party_name}}</strong><br>
+  {{#if data.party.address}}{{data.party.address}}<br>{{/if}}
+  {{#if data.party.gstin}}GSTIN: {{data.party.gstin}}{{/if}}
+
+  <h2>Items</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 38%">Description</th>
+        <th>HSN</th>
+        <th class="amount">Qty</th>
+        <th class="amount">Rate</th>
+        <th class="amount">Taxable</th>
+        <th class="amount">Tax</th>
+        <th class="amount">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each data.items}}
+      <tr>
+        <td>{{or description name}}</td>
+        <td>{{hsn}}</td>
+        <td class="amount">{{or qty quantity}}</td>
+        <td class="amount">{{rate}}</td>
+        <td class="amount">{{or taxable amount}}</td>
+        <td class="amount">{{or tax gst}}</td>
+        <td class="amount">{{total}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tbody>
+      {{#if data.totals.taxable}}<tr><td>Taxable Value</td><td class="amount">{{data.totals.taxable}}</td></tr>{{/if}}
+      {{#if data.totals.cgst}}<tr><td>CGST</td><td class="amount">{{data.totals.cgst}}</td></tr>{{/if}}
+      {{#if data.totals.sgst}}<tr><td>SGST</td><td class="amount">{{data.totals.sgst}}</td></tr>{{/if}}
+      {{#if data.totals.igst}}<tr><td>IGST</td><td class="amount">{{data.totals.igst}}</td></tr>{{/if}}
+      {{#if data.totals.tax}}<tr><td>Total Tax</td><td class="amount">{{data.totals.tax}}</td></tr>{{/if}}
+      <tr class="grand-total"><td>Grand Total</td><td class="amount">{{or data.totals.grand_total data.total}}</td></tr>
+    </tbody>
+  </table>
+
+  {{#if data.amount_in_words}}
+    <p><strong>Amount in words:</strong> {{data.amount_in_words}}</p>
+  {{/if}}
+
+  {{#if data.notes}}
+    <div class="notes">{{data.notes}}</div>
+  {{/if}}
+</body>
+</html>

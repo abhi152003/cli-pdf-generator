@@ -1,0 +1,35 @@
+{
+  "template": "invoice",
+  "filename": "sample_invoice.pdf",
+  "data": {
+    "company": {
+      "name": "Sample Company"
+    },
+    "party": {
+      "name": "Sample Customer"
+    },
+    "invoice_no": "INV-001",
+    "date": "01-01-2026",
+    "items": [
+      {
+        "description": "Sample Product",
+        "hsn": "00000000",
+        "qty": "10 pieces",
+        "rate": "100.00/piece",
+        "taxable": "1000.00",
+        "tax": "18%",
+        "total": "1000.00"
+      }
+    ],
+    "totals": {
+      "taxable": "1000.00",
+      "cgst_rate": "9%",
+      "cgst": "90.00",
+      "sgst_rate": "9%",
+      "sgst": "90.00",
+      "round_off": "0.00",
+      "tax": "180.00",
+      "grand_total": "1180.00"
+    }
+  }
+}

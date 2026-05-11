@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { color: #1f2937; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; }
+    h1 { border-bottom: 2px solid #111827; color: #111827; font-size: 22px; margin: 0 0 16px; padding-bottom: 8px; }
+    h2 { color: #111827; font-size: 15px; margin: 18px 0 8px; }
+    table { border-collapse: collapse; margin: 10px 0 18px; width: 100%; }
+    th, td { border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; color: #111827; font-weight: 700; }
+    pre { background: #f9fafb; border: 1px solid #e5e7eb; padding: 12px; white-space: pre-wrap; }
+    .meta { color: #6b7280; font-size: 10px; margin-bottom: 18px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="meta">Generated: {{generatedAt}}</div>
+  <h1>{{title}}</h1>
+
+  {{#each (entries data)}}
+    {{#if isObject}}
+      <h2>{{key}}</h2>
+      <table>
+        <tbody>
+          {{#each (entries val)}}
+            <tr>
+              <th>{{key}}</th>
+              <td>{{val}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{else if isArray}}
+      <h2>{{key}}</h2>
+      <table>
+        <tbody>
+          {{#each val}}
+            <tr><td>{{this}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{else}}
+      <p><strong>{{key}}:</strong> {{val}}</p>
+    {{/if}}
+  {{/each}}
+
+  {{#if rawText}}
+    <h2>Details</h2>
+    <pre>{{rawText}}</pre>
+  {{/if}}
+</body>
+</html>

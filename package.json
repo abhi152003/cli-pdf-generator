@@ -1,0 +1,28 @@
+{
+  "name": "cli-pdf-generator",
+  "version": "0.0.3",
+  "description": "Generate PDFs from JSON data using CLI templates.",
+  "type": "module",
+  "bin": {
+    "pdfgen": "./bin/run.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "payload.example.json"
+  ],
+  "oclif": {
+    "commands": "./src/commands"
+  },
+  "scripts": {
+    "generate": "node ./bin/run.js generate",
+    "check": "node --check ./bin/run.js && node --check ./src/commands/generate.js && node --check ./src/render.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "@oclif/core": "^4.0.31",
+    "handlebars": "^4.7.8",
+    "playwright": "^1.56.1"
+  }
+}
